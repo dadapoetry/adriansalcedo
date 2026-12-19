@@ -244,6 +244,7 @@
     let detailCount = 0;
     entries.forEach((item, i) => {
       const image = imageOf(item);
+      const video = (item.videos || [])[0];
       const meta = metaOf(item);
       const leadSource = pick(item, 'description') ? 'description' : 'content';
       const rawLead = pick(item, leadSource);
@@ -260,7 +261,8 @@
           ${lead(leadHtml)}
           ${inlineDetail ? detail.links : ''}
         </div>
-        ${image ? `<figure><img src="${esc(asset(image))}" alt="${esc(altOf(item))}"></figure>` : ''}
+        ${image ? `<figure><img src="${esc(asset(image))}" alt="${esc(altOf(item))}"></figure>`
+          : video ? `<figure class="media-video"><iframe src="${esc(video.url)}" title="${esc(pick(video, 'title'))}" loading="lazy" allowfullscreen></iframe></figure>` : ''}
       `, `panel--media${i % 3 === 1 && !inlineDetail ? ' panel--side' : ''}`);
       if (!inlineDetail) {
         add(
